@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamHome Real Estate</title>
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #333333;
+      line-height: 1.6;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* Header & Navigation (Flexbox) */
+    header {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+
+    nav a:hover {
+      background-color: #2c5282;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background-color: #2b4c7e;
+      color: #ffffff;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #e2e8f0;
+    }
+
+    /* Main Container (CSS Grid) */
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 25px;
+    }
+
+    /* Sidebar Filter Form */
+    .filters {
+      background-color: #ffffff;
+      padding: 20px;
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      height: fit-content;
+    }
+
+    .filters h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #1e3a5f;
+      border-bottom: 2px solid #f4f6f8;
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      background-color: #e67e22;
+      color: #ffffff;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: #d35400;
+    }
+
+    /* Property Grid */
+    .listings-header {
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    /* Property Card */
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Simple Image Gallery Row inside Card */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background-color: #dddddd;
+    }
+
+    .gallery img.main-photo {
+      grid-column: span 3;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .gallery img.thumb {
+      height: 65px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .gallery img.thumb:hover {
+      opacity: 0.8;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #27ae60;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+      color: #1e3a5f;
+      margin-bottom: 5px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .location {
+      font-size: 14px;
+      color: #666666;
+      margin-bottom: 12px;
+    }
+
+    .specs {
+      display: flex;
+      gap: 15px;
+      font-size: 14px;
+      background-color: #f8f9fa;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+    }
+
+    /* Agent Info Section inside Card */
+    .agent-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #eeeeee;
+      padding-top: 12px;
+    }
+
+    .agent-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .agent-info img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .agent-name {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .agent-role {
+      font-size: 12px;
+      color: #777777;
+    }
+
+    .contact-link {
+      font-size: 13px;
+      color: #1e3a5f;
+      font-weight: bold;
+      border: 1px solid #1e3a5f;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .contact-link:hover {
+      background-color: #1e3a5f;
+      color: #ffffff;
+    }
+
+    /* Dedicated Agents Section */
+    .agents-section {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .agents-section h2 {
+      text-align: center;
+      color: #1e3a5f;
+      margin-bottom: 20px;
+    }
+
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .agent-card {
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .agent-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 10px;
+    }
+
+    .agent-card h3 {
+      margin-bottom: 4px;
+    }
+
+    .agent-card p {
+      font-size: 14px;
+      color: #666666;
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      text-align: center;
+      padding: 25px 20px;
+      margin-top: 40px;
+    }
+
+    footer ul {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 10px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .agents-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .property-grid,
+      .agents-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="logo">DreamHome</div>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="#listings">Buy</a></li>
+        <li><a href="#listings">Rent</a></li>
+        <li><a href="#agents">Agents</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <h1>Find Your Next Home</h1>
+    <p>Browse affordable houses, apartments, and villas in your neighborhood.</p>
+  </section>
+
+  <!-- Main Content: Filters + Property Grid -->
+  <main class="container" id="listings">
+    
+    <!-- Filter Sidebar -->
+    <aside class="filters">
+      <h2>Filter Properties</h2>
+      <form action="#" method="get">
+        <div class="form-group">
+          <label for="city">City or Zip Code</label>
+          <input type="text" id="city" name="city" placeholder="e.g. Austin, TX">
+        </div>
+
+        <div class="form-group">
+          <label for="type">Property Type</label>
+          <select id="type" name="type">
+            <option value="all">All Types</option>
+            <option value="house">House</option>
+            <option value="apartment">Apartment</option>
+            <option value="villa">Villa</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Max Price</label>
+          <select id="price" name="price">
+            <option value="any">Any Price</option>
+            <option value="300000">$300,000</option>
+            <option value="500000">$500,000</option>
+            <option value="800000">$800,000</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="beds">Bedrooms</label>
+          <select id="beds" name="beds">
+            <option value="any">Any</option>
+            <option value="1">1+ Bed</option>
+            <option value="2">2+ Beds</option>
+            <option value="3">3+ Beds</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">Search Homes</button>
+      </form>
+    </aside>
+
+    <!-- Property Listings -->
+    <section>
+      <div class="listings-header">
+        <h2>Featured Listings</h2>
+        <span>Showing 4 properties</span>
+      </div>
+
+      <div class="property-grid">
+        
+        <!-- Property Card 1 -->
+        <article class="card">
+          <div class="gallery">
+            <img class="main-photo" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80" alt="Modern suburban family house">
+            <img class="thumb" src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=300&q=80" alt="Kitchen interior">
+            <img class="thumb" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=300&q=80" alt="Living room">
+            <img class="thumb" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=300&q=80" alt="Bathroom">
+          </div>
+          <div class="card-body">
+            <span class="badge">For Sale</span>
+            <div class="price">$425,000</div>
+            <h3 class="card-title">Sunny Oak Family Home</h3>
+            <p class="location">124 Maple Street, Austin, TX</p>
+            <ul class="specs">
+              <li><strong>3</strong> Beds</li>
+              <li><strong>2</strong> Baths</li>
+              <li><strong>1,850</strong> sq ft</li>
+            </ul>
+            <div class="agent-box">
+              <div class="agent-info">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Sarah Jenkins">
+                <div>
+                  <div class="agent-name">Sarah Jenkins</div>
+                  <div class="agent-role">Listing Agent</div>
+                </div>
+              </div>
+              <a href="#agents" class="contact-link">Contact</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property Card 2 -->
+        <article class="card">
+          <div class="gallery">
+            <img class="main-photo" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="White luxury villa with pool">
+            <img class="thumb" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=300&q=80" alt="Backyard patio">
+            <img class="thumb" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=300&q=80" alt="Dining area">
+            <img class="thumb" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=300&q=80" alt="Master bedroom">
+          </div>
+          <div class="card-body">
+            <span class="badge">For Sale</span>
+            <div class="price">$690,000</div>
+            <h3 class="card-title">Palm Crest Modern Villa</h3>
+            <p class="location">88 Sunset Blvd, Miami, FL</p>
+            <ul class="specs">
+              <li><strong>4</strong> Beds</li>
+              <li><strong>3</strong> Baths</li>
+              <li><strong>2,600</strong> sq ft</li>
+            </ul>
+            <div class="agent-box">
+              <div class="agent-info">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80" alt="David Ross">
+                <div>
+                  <div class="agent-name">David Ross</div>
+                  <div class="agent-role">Senior Broker</div>
+                </div>
+              </div>
+              <a href="#agents" class="contact-link">Contact</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property Card 3 -->
+        <article class="card">
+          <div class="gallery">
+            <img class="main-photo" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Cozy city apartment living room">
+            <img class="thumb" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=300&q=80" alt="Open workspace">
+            <img class="thumb" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=300&q=80" alt="Compact kitchen">
+            <img class="thumb" src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=300&q=80" alt="Bedroom">
+          </div>
+          <div class="card-body">
+            <span class="badge">For Rent</span>
+            <div class="price">$2,400 / mo</div>
+            <h3 class="card-title">Downtown Loft Apartment</h3>
+            <p class="location">450 Pine Ave, Seattle, WA</p>
+            <ul class="specs">
+              <li><strong>2</strong> Beds</li>
+              <li><strong>1</strong> Bath</li>
+              <li><strong>1,050</strong> sq ft</li>
+            </ul>
+            <div class="agent-box">
+              <div class="agent-info">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80" alt="Emily Chen">
+                <div>
+                  <div class="agent-name">Emily Chen</div>
+                  <div class="agent-role">Rental Specialist</div>
+                </div>
+              </div>
+              <a href="#agents" class="contact-link">Contact</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property Card 4 -->
+        <article class="card">
+          <div class="gallery">
+            <img class="main-photo" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="Classic brick cottage with front lawn">
+            <img class="thumb" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=300&q=80" alt="Hallway">
+            <img class="thumb" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=300&q=80" alt="Sunroom">
+            <img class="thumb" src="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=300&q=80" alt="Garden view">
+          </div>
+          <div class="card-body">
+            <span class="badge">For Sale</span>
+            <div class="price">$349,000</div>
+            <h3 class="card-title">Cedar Lane Brick Cottage</h3>
+            <p class="location">72 Cedar Lane, Denver, CO</p>
+            <ul class="specs">
+              <li><strong>3</strong> Beds</li>
+              <li><strong>2</strong> Baths</li>
+              <li><strong>1,520</strong> sq ft</li>
+            </ul>
+            <div class="agent-box">
+              <div class="agent-info">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Sarah Jenkins">
+                <div>
+                  <div class="agent-name">Sarah Jenkins</div>
+                  <div class="agent-role">Listing Agent</div>
+                </div>
+              </div>
+              <a href="#agents" class="contact-link">Contact</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Meet Our Agents Section -->
+  <section class="agents-section" id="agents">
+    <h2>Meet Our Agents</h2>
+    <div class="agents-grid">
+      <div class="agent-card">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" alt="Sarah Jenkins">
+        <h3>Sarah Jenkins</h3>
+        <p>Residential Sales • 8 Years Experience</p>
+        <a href="mailto:sarah@dreamhome.example" class="btn">Email Sarah</a>
+      </div>
+
+      <div class="agent-card">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="David Ross">
+        <h3>David Ross</h3>
+        <p>Luxury Homes • 12 Years Experience</p>
+        <a href="mailto:david@dreamhome.example" class="btn">Email David</a>
+      </div>
+
+      <div class="agent-card">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Emily Chen">
+        <h3>Emily Chen</h3>
+        <p>Apartments &amp; Rentals • 5 Years Experience</p>
+        <a href="mailto:emily@dreamhome.example" class="btn">Email Emily</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <ul>
+      <li><a href="#listings">Properties</a></li>
+      <li><a href="#agents">Our Team</a></li>
+      <li><a href="mailto:info@dreamhome.example">info@dreamhome.example</a></li>
+    </ul>
+    <p>&copy; 2026 DreamHome Real Estate. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
